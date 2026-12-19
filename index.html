@@ -1,163 +1,155 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حافلات غزة - حجز الرحلات</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b68">
+<title>حافلات غزة | حجز الرحلات</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#f1f5f9;
- color:#17243a;
-}
-header{
- background:#087b68;
- color:white;
- padding:30px 20px;
- border-radius:0 0 25px 25px;
-}
-header h1{margin:0 0 10px;font-size:27px}
-header p{margin:0;color:#d9f5ed}
-main{max-width:600px;margin:auto;padding:18px}
-.card{
- background:white;
- padding:20px;
- border-radius:16px;
- margin-bottom:18px;
- box-shadow:0 3px 15px #0000000c;
-}
-h2{font-size:20px;margin-top:0}
-label{display:block;margin:15px 0 8px}
-select,input{
- width:100%;
- padding:14px;
- border:1px solid #d8e0e8;
- border-radius:10px;
- font-size:16px;
- background:white;
-}
-button{
- width:100%;
- padding:15px;
- margin-top:20px;
- background:#087b68;
- color:white;
- border:0;
- border-radius:10px;
- font-size:17px;
-}
-.result{
- display:none;
- background:#e8f7f2;
- padding:15px;
- margin-top:18px;
- border-radius:12px;
- line-height:2;
-}
-.note{
- color:#64748b;
- font-size:13px;
- line-height:1.8;
-}
-footer{text-align:center;padding:20px;color:#64748b}
+:root{--green:#087b68;--green2:#0b9b80;--ink:#17243a;--muted:#64748b;--bg:#f2f6f8;--line:#e2e8f0;--red:#dc5454;--gold:#f0b84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#075e54,#0b9b80);color:white;padding:24px 18px 30px;border-radius:0 0 26px 26px}
+.top{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:25px;font-weight:bold}.tag{font-size:13px;opacity:.9;margin-top:7px}
+.adminbtn{background:#ffffff20;color:white;border:1px solid #ffffff70;border-radius:10px;padding:10px 12px;font-weight:bold}
+main{max-width:980px;margin:18px auto;padding:0 14px 35px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:15px}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;padding:11px 15px;border-radius:12px;color:var(--ink);font-weight:bold}
+.tabs button.active{background:var(--green);color:white;border-color:var(--green)}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 5px 20px #10203008}
+h2{font-size:19px;margin:0 0 15px}.muted{color:var(--muted);font-size:13px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;font:inherit;color:var(--ink);min-height:46px}
+.field{min-width:0}.full{grid-column:1/-1}
+button.primary{border:0;background:var(--green);color:white;border-radius:11px;padding:14px 18px;font:inherit;font-weight:bold;width:100%;cursor:pointer}
+button.primary:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 13px;font:inherit}
+.trip{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.trip strong{display:block;margin-bottom:7px}.price{font-size:19px;color:var(--green);font-weight:bold}
+.seatwrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:390px;margin:15px auto}
+.seat{border:1px solid #a7d8cb;background:#e8f7f2;color:#075e54;border-radius:9px;padding:11px 4px;font-weight:bold;min-height:44px}
+.seat.selected{background:var(--green);color:white;border-color:var(--green)}
+.seat.taken{background:#fee2e2;color:#a33;border-color:#f3b4b4;text-decoration:line-through}
+.seat.driver{grid-column:1/-1;background:#e9eef5;color:#475569;border-color:#d5dde7}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-left:5px;vertical-align:middle;background:#e8f7f2;border:1px solid #a7d8cb}.dot.red{background:#fee2e2;border-color:#f3b4b4}.dot.green{background:var(--green)}
+.hidden{display:none!important}.notice{padding:12px;border-radius:11px;background:#fff8e8;color:#76520c;font-size:13px;line-height:1.8;margin-top:12px}
+.success{background:#e8f7f2;color:#075e54;padding:14px;border-radius:12px;line-height:1.9}
+.ticket{border:2px dashed #9acfc1;border-radius:15px;padding:16px;background:#f5fffb}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.brand{font-size:21px}.trip{align-items:flex-start}.seatwrap{max-width:320px}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>حافلات غزة</h1>
-<p>رحلتك بين محافظات غزة أصبحت أسهل</p>
-</header>
-
+<header><div class="top"><div><div class="brand">🚌 حافلات غزة</div><div class="tag">احجز رحلتك بين محافظات قطاع غزة بسهولة</div></div><button class="adminbtn" onclick="showAdmin()">الإدارة</button></div></header>
 <main>
-<div class="card">
-<h2>ابحث عن رحلتك</h2>
-
-<label>من أين تريد الانطلاق؟</label>
-<select id="from">
-<option value="">اختر منطقة الانطلاق</option>
-<option>شمال غزة</option>
-<option>مدينة غزة</option>
-<option>دير البلح</option>
-<option>خانيونس</option>
-<option>رفح</option>
-</select>
-
-<label>إلى أين تريد الذهاب؟</label>
-<select id="to">
-<option value="">اختر الوجهة</option>
-<option>شمال غزة</option>
-<option>مدينة غزة</option>
-<option>دير البلح</option>
-<option>خانيونس</option>
-<option>رفح</option>
-</select>
-
-<label>تاريخ الرحلة</label>
-<input type="date" id="date">
-
-<label>عدد الركاب</label>
-<select id="passengers">
-<option value="1">راكب واحد</option>
-<option value="2">راكبان</option>
-<option value="3">3 ركاب</option>
-<option value="4">4 ركاب</option>
-<option value="5">5 ركاب</option>
-</select>
-
-<button onclick="searchTrip()">البحث عن الرحلات</button>
-
-<div class="result" id="result"></div>
-
-<p class="note">
-الأسعار ومواعيد الرحلات ستُحدد وفق بيانات شركات الحافلات عند ربط النظام بقاعدة البيانات.
-</p>
+<div class="tabs">
+<button id="tabSearch" class="active" onclick="showTab('search')">حجز رحلة</button>
+<button id="tabBookings" onclick="showTab('bookings')">حجوزاتي على هذا الجهاز</button>
 </div>
-
+<section id="searchView">
 <div class="card">
-<h2>مناطق الخدمة</h2>
-<p>شمال غزة</p>
-<p>مدينة غزة</p>
-<p>دير البلح</p>
-<p>خانيونس</p>
-<p>رفح</p>
+<h2>ابحث عن رحلة</h2>
+<div class="grid">
+<div class="field"><label for="from">من</label><select id="from"><option value="">اختر منطقة الانطلاق</option><option>شمال غزة</option><option>مدينة غزة</option><option>دير البلح</option><option>خانيونس</option><option>رفح</option></select></div>
+<div class="field"><label for="to">إلى</label><select id="to"><option value="">اختر الوجهة</option><option>شمال غزة</option><option>مدينة غزة</option><option>دير البلح</option><option>خانيونس</option><option>رفح</option></select></div>
+<div class="field"><label for="travelDate">تاريخ الرحلة</label><input id="travelDate" type="date"></div>
+<div class="field"><label for="tripType">نوع الرحلة</label><select id="tripType"><option value="ذهاب فقط">ذهاب فقط</option><option value="ذهاب وعودة">ذهاب وعودة</option></select></div>
+<div class="field"><label for="passengers">عدد الركاب</label><select id="passengers"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="field"><label for="returnDate">تاريخ العودة (اختياري)</label><input id="returnDate" type="date" disabled></div>
+<div class="full"><button class="primary" onclick="findTrips()">البحث عن الرحلات</button></div>
 </div>
+<p class="muted">المناطق المتاحة في هذه النسخة: شمال غزة، مدينة غزة، دير البلح، خانيونس، رفح.</p>
+</div>
+<div id="tripResults" class="card hidden"><h2>الرحلات المتاحة تجريبياً</h2><div id="tripList"></div></div>
+<div id="seatCard" class="card hidden">
+<h2>اختر مقاعدك</h2><div id="selectedTripInfo" class="muted"></div>
+<div class="legend"><span><i class="dot"></i>متاح</span><span><i class="dot green"></i>اختيارك</span><span><i class="dot red"></i>محجوز تجريبياً</span></div>
+<div class="seatwrap" id="seatGrid"></div>
+<div class="muted" id="seatCount">لم تختر أي مقعد بعد.</div>
+<div class="notice">المقاعد المحجوزة هنا محفوظة محلياً على هذا المتصفح فقط. لا يوجد حالياً اتصال بخادم مركزي يمنع مستخدمين آخرين من حجز المقعد نفسه.</div>
+</div>
+<div id="passengerCard" class="card hidden">
+<h2>بيانات المسافر</h2>
+<div class="grid">
+<div class="field"><label for="fullName">الاسم الكامل</label><input id="fullName" placeholder="اسم المسافر"></div>
+<div class="field"><label for="phone">رقم الهاتف</label><input id="phone" type="tel" placeholder="059xxxxxxx"></div>
+<div class="full"><button class="primary" onclick="confirmBooking()">تأكيد الحجز التجريبي</button></div>
+</div>
+<p class="muted">لا تدخل بيانات بطاقة بنكية أو معلومات سرية. الدفع الإلكتروني غير مفعّل في هذه النسخة.</p>
+</div>
+<div id="ticketCard" class="card hidden"><h2>تذكرة الحجز</h2><div id="ticketContent"></div><button class="secondary" onclick="window.print()">طباعة التذكرة</button></div>
+</section>
+<section id="bookingsView" class="hidden"><div class="card"><h2>حجوزاتي المحفوظة على هذا الجهاز</h2><div id="myBookings"></div></div></section>
+<section id="adminView" class="hidden"><div class="card"><h2>لوحة إدارة تجريبية</h2><p class="muted">تعرض الحجوزات المحفوظة على هذا المتصفح فقط. لا توجد حسابات دخول أو صلاحيات آمنة في هذه النسخة.</p><div id="adminBookings"></div><button class="secondary" onclick="showTab('search')">العودة للحجز</button></div></section>
+<footer>حافلات غزة © 2026 — نسخة أولية تجريبية</footer>
 </main>
-
-<footer>
-حافلات غزة © 2026
-</footer>
-
 <script>
-function searchTrip(){
- const from=document.getElementById('from').value;
- const to=document.getElementById('to').value;
- const date=document.getElementById('date').value;
- const passengers=document.getElementById('passengers').value;
- const result=document.getElementById('result');
-
- if(!from||!to||!date){
-  alert('يرجى إدخال جميع بيانات الرحلة');
-  return;
- }
- if(from===to){
-  alert('يجب اختيار منطقتين مختلفتين');
-  return;
- }
-
- result.style.display='block';
- result.innerHTML=
- '<strong>تم تجهيز طلب البحث</strong><br>'+
- 'الانطلاق: '+from+'<br>'+
- 'الوجهة: '+to+'<br>'+
- 'التاريخ: '+date+'<br>'+
- 'عدد الركاب: '+passengers+
- '<br><br>سيتم عرض الرحلات والأسعار الفعلية بعد ربط قاعدة البيانات.';
+const $=id=>document.getElementById(id);
+let currentTrip=null, selectedSeats=[];
+const routes=[
+["شمال غزة","مدينة غزة",10],["مدينة غزة","دير البلح",12],["دير البلح","خانيونس",12],["خانيونس","رفح",10],
+["مدينة غزة","خانيونس",20],["شمال غزة","دير البلح",18],["مدينة غزة","رفح",25],["دير البلح","رفح",18],
+["رفح","خانيونس",10],["خانيونس","دير البلح",12],["دير البلح","مدينة غزة",12],["مدينة غزة","شمال غزة",10]
+];
+function today(){let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+$("travelDate").min=today();$("returnDate").min=today();
+$("tripType").addEventListener("change",()=>{$("returnDate").disabled=$("tripType").value!=="ذهاب وعودة";if($("returnDate").disabled)$("returnDate").value=""});
+function showTab(which){
+["searchView","bookingsView","adminView"].forEach(x=>$(x).classList.add("hidden"));
+$("tabSearch").classList.toggle("active",which==="search");$("tabBookings").classList.toggle("active",which==="bookings");
+$(which==="search"?"searchView":which==="bookings"?"bookingsView":"adminView").classList.remove("hidden");
+if(which==="bookings")renderBookings("myBookings");if(which==="admin")renderBookings("adminBookings");
+}
+function showAdmin(){showTab("admin")}
+function findTrips(){
+let a=$("from").value,b=$("to").value,date=$("travelDate").value;
+if(!a||!b||!date){alert("يرجى اختيار الانطلاق والوجهة والتاريخ.");return}
+if(a===b){alert("اختر منطقتين مختلفتين.");return}
+if(date<today()){alert("اختر تاريخاً صحيحاً.");return}
+if($("tripType").value==="ذهاب وعودة"&&$("returnDate").value&&$("returnDate").value<date){alert("تاريخ العودة يجب أن يكون بعد الذهاب.");return}
+let route=routes.find(r=>r[0]===a&&r[1]===b)||routes.find(r=>r[0]===b&&r[1]===a);
+let price=route?route[2]:20;
+let count=Number($("passengers").value);
+$("tripList").innerHTML="";
+["08:00 صباحاً","11:00 صباحاً","02:00 ظهراً","05:00 مساءً"].forEach((time,i)=>{
+let trip={from:a,to:b,date,time,price:price+(i%2?2:0),passengers:count,type:$("tripType").value};
+let div=document.createElement("div");div.className="trip";
+div.innerHTML=`<div><strong>${time}</strong><span class="muted">${a} ← ${b} · ${date}</span><div class="muted">حافلة تجريبية · 50 مقعداً</div></div><div><div class="price">${trip.price} شيكل</div><button class="secondary">اختيار المقاعد</button></div>`;
+div.querySelector("button").onclick=()=>chooseTrip(trip);$("tripList").appendChild(div);
+});
+$("tripResults").classList.remove("hidden");$("seatCard").classList.add("hidden");$("passengerCard").classList.add("hidden");$("ticketCard").classList.add("hidden");
+}
+function getBookings(){try{return JSON.parse(localStorage.getItem("gazaBusBookings")||"[]")}catch(e){return []}}
+function takenForTrip(trip){return getBookings().filter(b=>b.date===trip.date&&b.from===trip.from&&b.to===trip.to&&b.time===trip.time).flatMap(b=>b.seats||[])}
+function chooseTrip(trip){
+currentTrip=trip;selectedSeats=[];let taken=takenForTrip(trip);
+$("selectedTripInfo").textContent=`${trip.from} إلى ${trip.to} — ${trip.date} — ${trip.time} — ${trip.price} شيكل للمقعد`;
+let grid=$("seatGrid");grid.innerHTML='<div class="seat driver">مقعد السائق</div>';
+for(let i=1;i<=50;i++){
+let btn=document.createElement("button");btn.className="seat";btn.textContent="مقعد "+i;
+if(taken.includes(i)){btn.classList.add("taken");btn.disabled=true}
+btn.onclick=()=>{if(selectedSeats.includes(i)){selectedSeats=selectedSeats.filter(x=>x!==i);btn.classList.remove("selected")}else if(selectedSeats.length<trip.passengers){selectedSeats.push(i);btn.classList.add("selected")}else{alert("عدد المقاعد المختارة لا يمكن أن يتجاوز عدد الركاب.")}updateSeatCount()};
+grid.appendChild(btn);
+}
+$("seatCard").classList.remove("hidden");$("passengerCard").classList.remove("hidden");$("ticketCard").classList.add("hidden");updateSeatCount();
+}
+function updateSeatCount(){$("seatCount").textContent=`المقاعد المختارة: ${selectedSeats.join("، ")||"لا يوجد"} — ${selectedSeats.length}/${currentTrip?currentTrip.passengers:0}`;}
+function confirmBooking(){
+let name=$("fullName").value.trim(),phone=$("phone").value.trim();
+if(!name||!phone){alert("أدخل الاسم ورقم الهاتف.");return}
+if(!currentTrip||selectedSeats.length!==currentTrip.passengers){alert("اختر مقعداً لكل راكب.");return}
+let all=getBookings(),taken=takenForTrip(currentTrip);
+if(selectedSeats.some(s=>taken.includes(s))){alert("أحد المقاعد حُجز للتو على هذا الجهاز. اختر مقاعد أخرى.");return}
+let booking={id:"GZ"+Date.now().toString().slice(-8),name,phone,from:currentTrip.from,to:currentTrip.to,date:currentTrip.date,time:currentTrip.time,seats:[...selectedSeats],price:currentTrip.price,total:currentTrip.price*selectedSeats.length,type:currentTrip.type,created:new Date().toLocaleString("ar")}
+all.push(booking);localStorage.setItem("gazaBusBookings",JSON.stringify(all));
+$("ticketContent").innerHTML=`<div class="ticket"><div class="success">تم إنشاء حجز تجريبي بنجاح</div><p><b>رقم الحجز:</b> ${booking.id}</p><p><b>المسافر:</b> ${escapeHtml(name)}</p><p><b>الهاتف:</b> ${escapeHtml(phone)}</p><p><b>المسار:</b> ${booking.from} ← ${booking.to}</p><p><b>التاريخ والوقت:</b> ${booking.date} — ${booking.time}</p><p><b>المقاعد:</b> ${booking.seats.join("، ")}</p><p><b>الإجمالي:</b> ${booking.total} شيكل</p><p class="muted">هذه التذكرة تجريبية وغير صالحة للسفر أو الدفع.</p></div>`;
+$("ticketCard").classList.remove("hidden");$("ticketCard").scrollIntoView({behavior:"smooth"});
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderBookings(target){
+let list=getBookings();if(!list.length){$(target).innerHTML='<p class="muted">لا توجد حجوزات محفوظة على هذا الجهاز.</p>';return}
+$(target).innerHTML="<table><thead><tr><th>رقم الحجز</th><th>المسار</th><th>التاريخ</th><th>المقاعد</th><th>الإجمالي</th></tr></thead><tbody>"+list.map(b=>`<tr><td>${b.id}</td><td>${b.from} ← ${b.to}</td><td>${b.date}</td><td>${b.seats.join("، ")}</td><td>${b.total} شيكل</td></tr>`).join("")+"</tbody></table>";
 }
 </script>
-
-</body>
-</html>
+</body></html>
